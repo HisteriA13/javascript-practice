@@ -1,0 +1,21 @@
+// string permutation
+
+function permuteString(str, prefix = "", results = []) {
+  if (str.length === 0) {
+    if (!results.includes(prefix)) {
+      results.push(prefix);
+    }
+    return results;
+  }
+
+  for (let i = 0; i < str.length; i++) {
+    const currentChar = str[i];
+    const remaining = str.slice(0, i) + str.slice(i + 1);
+
+    permuteString(remaining, prefix + currentChar, results);
+  }
+
+  return results;
+}
+
+console.log(permuteString("bye")); // [ 'bye', 'bey', 'ybe', 'yeb', 'eby', 'eyb' ]
